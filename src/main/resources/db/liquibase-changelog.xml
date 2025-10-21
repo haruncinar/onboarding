@@ -1,0 +1,105 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet author="haruncinar" id="1">
+        <createTable tableName="account">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="iban" type="VARCHAR(18)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="account_number" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="customer_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_customer" references="customer(id)"/>
+            </column>
+            <column name="account_balance" type="(15,5)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="currency" type="VARCHAR(3)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addUniqueConstraint tableName="account" columnName="iban" constraintName="unique_iban"/>
+        <addUniqueConstraint tableName="account" columnName="account_number" constraintName="unique_account_number"/>
+        <addCheckConstraint tableName="account" constraintName="check_currency" checkCondition="currency IN ('USD','EUR')"/>
+
+
+        <createTable tableName="address">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="country" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="city" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="street" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="postal_code" type="VARCHAR(10)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="door_number" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+
+        <createTable tableName="customer">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_name" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="gender" type="VARCHAR(15)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="birthday" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="phone" type="VARCHAR(14)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email_address" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="nationality" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="address_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_address" references="address(id)"/>
+            </column>
+            <column name="social_secuirty_number" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="passport_address" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="photo_address" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <addCheckConstraint tableName="customer" constraintName="check_gender" checkCondition="gender IN ('MALE','FEMALE','NOT_DECLARED')"/>
+        </createTable>
+
+        <sql>
+            ALTER TABLE account ADD COLUMN stamp_created timestamp default current_timestamp()
+            ALTER TABLE account ADD COLUMN stamp_updated timestamp default current_timestamp() on update current_timestamp()
+            ALTER TABLE customer ADD COLUMN stamp_created timestamp default current_timestamp()
+            ALTER TABLE customer ADD COLUMN stamp_updated timestamp default current_timestamp() on update current_timestamp()
+            ALTER TABLE address ADD COLUMN stamp_created timestamp default current_timestamp()
+            ALTER TABLE address ADD COLUMN stamp_updated timestamp default current_timestamp() on update current_timestamp()
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

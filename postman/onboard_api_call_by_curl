@@ -1,0 +1,18 @@
+curl --location 'localhost:8080/onboard' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "name" : "harun",
+    "lastName" : "cinar",
+    "doorNumber" : 5,
+    "streetName" : "myStreet",
+    "postalCode" : "1010DF",
+    "city" : "myCity",
+    "country" : "Netherlands",
+    "gender" : "Male",
+    "phone" : "0611001122",
+    "email" : "test@gmail.com",
+    "nationality" : "Dutch",
+    "passportAddress" : "/disk/test/name/lastName/passport",
+    "socialSecurityNumber" : 123456789,
+    "photoAddress" : "/disk/test/name/lastName/photo"
+}'
